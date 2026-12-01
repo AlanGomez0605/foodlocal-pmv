@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EA580C">
+  <meta name="description" content="FoodLocal: menú del día de pequeños negocios de comida de Huejutla con pedido por WhatsApp.">
+  <title>FoodLocal · Menú del día</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <p class="marca">Food<span>Local</span></p>
+    <p class="lema">Menú del día con pedido por WhatsApp</p>
+  </header>
+
+  <main>
+    <noscript><p class="aviso aviso-error">Esta página necesita JavaScript para mostrar el menú.</p></noscript>
+    <p id="error-carga" class="aviso aviso-error" role="alert" hidden>No se pudo cargar la oferta del día. Recarga la página o intenta más tarde.</p>
+
+    <div id="contenido">
+      <p id="aviso-demo" class="aviso aviso-demo" hidden>
+        <strong>Datos de demostración.</strong> El negocio, los platillos y los precios son de ejemplo para probar el recorrido. No se cobra nada y no se guarda tu pedido.
+      </p>
+
+      <section aria-labelledby="negocio-nombre" class="tarjeta">
+        <h1 id="negocio-nombre">Cargando…</h1>
+        <p id="negocio-giro" class="giro"></p>
+        <p id="estado-oferta" class="chip" role="status"></p>
+        <p class="dato"><span class="dato-etiqueta">Horario</span> <span id="negocio-horario"></span></p>
+        <p class="dato"><span class="dato-etiqueta">Dirección</span> <span id="negocio-direccion"></span></p>
+      </section>
+
+      <section aria-labelledby="titulo-menu">
+        <h2 id="titulo-menu">Menú del día</h2>
+        <ul id="lista-platillos" class="platillos"></ul>
+      </section>
+
+      <form id="formulario" class="tarjeta" novalidate aria-labelledby="titulo-pedido">
+        <h2 id="titulo-pedido">Tu pedido</h2>
+        <p id="carrito-vacio" class="vacio">Aún no agregas platillos.</p>
+        <ul id="lineas" class="lineas"></ul>
+        <p class="total-fila"><span>Total</span> <strong id="total" aria-live="polite">$0</strong></p>
+
+        <div class="campo">
+          <label for="hora">Hora de recogida en el local</label>
+          <input id="hora" name="hora" type="time" required aria-describedby="hora-ayuda">
+          <p id="hora-ayuda" class="ayuda"></p>
+        </div>
+        <div class="campo">
+          <label for="nota">Nota para la cocina (opcional)</label>
+          <textarea id="nota" name="nota" rows="2" placeholder="Ej. sin cebolla, por favor" aria-describedby="contador-nota"></textarea>
+          <p id="contador-nota" class="ayuda"></p>
+        </div>
+
+        <div id="errores" class="aviso aviso-error" role="alert" tabindex="-1" hidden></div>
+        <button id="btn-enviar" type="submit" class="boton boton-principal">Enviar pedido por WhatsApp</button>
+        <p class="ayuda">El pago se hace directamente con el negocio al recoger. FoodLocal no guarda tu pedido ni tus datos.</p>
+      </form>
+
+      <details class="tarjeta">
+        <summary>¿Cómo funciona?</summary>
+        <ol class="pasos">
+          <li>El negocio manda su oferta del día por WhatsApp al equipo FoodLocal.</li>
+          <li>El equipo la publica a mano en esta página (servicio concierge).</li>
+          <li>Tú armas tu pedido aquí.</li>
+          <li>Se abre WhatsApp con el pedido ya redactado, listo para enviarlo al negocio.</li>
+        </ol>
+      </details>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p id="version"></p>
+    <p>Proyecto Integradora · UTHH · Bina 01, Grupo B · Prototipo para aprender, no un servicio comercial.</p>
+  </footer>
+
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo">
+    <h2 id="dialogo-titulo">Vista previa del mensaje</h2>
+    <p>Así llegará tu pedido al WhatsApp del negocio.</p>
+    <pre id="vista-previa" tabindex="0"></pre>
+    <p id="aviso-contacto" class="ayuda" hidden>En esta versión de demostración no hay un número publicado: WhatsApp te pedirá elegir el contacto.</p>
+    <div class="acciones">
+      <a id="btn-abrir-wa" class="boton boton-wa" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+      <button id="btn-copiar" type="button" class="boton boton-sec">Copiar mensaje</button>
+      <button id="btn-cerrar" type="button" class="boton boton-sec">Modificar pedido</button>
+    </div>
+    <p id="estado-copia" class="ayuda" role="status"></p>
+  </dialog>
+
+  <script src="menu.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+# FoodLocal · PMV v0.1 (catálogo del día con pedido por WhatsApp)
+
+Proyecto Integradora · UTHH · Bina 01, Grupo B · Versión v0.1 · 1 de diciembre de 2026
+
+**Enlace del PMV publicado:** `PENDIENTE: escribir aquí la URL de GitHub Pages cuando esté publicada`
+
+## Qué es
+Un catálogo web estático para un negocio de comida pequeño. Es el producto mínimo del experimento *concierge* del mes 2:
+el negocio manda su oferta del día por WhatsApp, **el equipo la publica a mano** en `menu.js`, y el cliente arma su pedido
+y lo envía por WhatsApp al negocio. FoodLocal no guarda pedidos, no hay cuentas, no hay pagos ni entregas organizadas.
+
+Hipótesis que pone a prueba (mes 2): H1, los negocios envían su oferta sin que se la pidan; H2, el equipo dedica 10 minutos
+o menos por día-negocio. Este PMV es el instrumento de publicación; **no mide por sí mismo ninguna de las dos hipótesis**
+(eso se registra en la bitácora).
+
+## Recorrido central (entrada, acción y resultado)
+1. **Entrada:** la persona abre el enlace y ve el menú del día de un negocio (platillos, precios y si están disponibles o agotados).
+2. **Acción:** agrega platillos, elige la hora de recogida y, si quiere, escribe una nota para la cocina.
+3. **Resultado comprobable:** la página muestra la vista previa del mensaje con el total correcto y abre WhatsApp con el pedido ya redactado.
+
+### Ruta de demostración (3 minutos)
+1. Abrir la página. Se ve la franja «Datos de demostración».
+2. Tocar **Agregar** dos veces en *Mole rojo* y una vez en *Agua de horchata*. El total debe ser **$125**.
+3. Dejar la hora de recogida en **14:00** y escribir en la nota: `sin cebolla.`
+4. Tocar **Enviar pedido por WhatsApp**. La vista previa debe decir exactamente:
+
+```
+¡Hola! Pedido desde FoodLocal:
+• 2x Mole rojo ($110)
+• 1x Agua de horchata ($15)
+Total: $125
+Recoger a las 14:00
+Nota: sin cebolla.
+¡Gracias!
+```
+5. Tocar **Abrir WhatsApp**. En esta versión de demostración no hay un número publicado, así que WhatsApp deja elegir el contacto.
+
+### Errores básicos que se atienden
+- Carrito vacío: avisa «Agrega al menos un platillo.» y no abre el mensaje.
+- Hora fuera del horario del negocio (11:00 a 18:00) o sin hora: avisa y no continúa.
+- Platillo agotado (*Tamales oaxaqueños*): el botón está desactivado; no se puede pedir.
+- Nota de más de 140 caracteres: avisa.
+- Máximo 10 unidades por platillo.
+- Si no carga `menu.js`: muestra «No se pudo cargar la oferta del día».
+
+## Qué hace el software y qué hace el equipo
+| Software (esta página) | Trabajo manual del equipo |
+|---|---|
+| Mostrar la oferta de `menu.js` | Recibir la oferta del negocio por WhatsApp |
+| Calcular el total y validar el pedido | Capturar precios y disponibilidad en `menu.js` (con revisión de una segunda persona) |
+| Armar el mensaje y abrir WhatsApp | Confirmar al negocio «Ya está publicado» |
+| Mostrar «sin confirmar» si la oferta no es de hoy | Registrar la jornada en la bitácora (hora, minutos, incidentes) |
+
+## Cómo actualizar la oferta del día (operación manual)
+1. En GitHub, abrir el archivo `menu.js` y tocar el lápiz (*Edit this file*).
+2. Cambiar `fecha` (AAAA-MM-DD), `actualizado` (HH:MM), y los platillos: `nombre`, `precio` (número, sin `$`), `descripcion` y `disponible` (`true` o `false`).
+3. Para un negocio real, poner `demo: false`. La página mostrará «Oferta actualizada hoy a las HH:MM»; si `fecha` no es hoy, mostrará «Sin confirmar».
+4. Guardar con *Commit changes*. La página se actualiza en uno o dos minutos.
+5. Revisar los precios en la página publicada (segunda persona) antes de avisar al negocio.
+
+## Archivos
+| Archivo | Para qué sirve |
+|---|---|
+| `index.html` | Estructura de la página |
+| `styles.css` | Estilos (móvil primero) |
+| `menu.js` | **Oferta del día** (lo único que se edita a mano) |
+| `logic.js` | Reglas del pedido: total, validaciones y mensaje (sin DOM) |
+| `app.js` | Interfaz: pinta el menú y el carrito y conecta los botones |
+| `pruebas.js` | Pruebas automáticas de `logic.js` (`node pruebas.js`) |
+
+No hay dependencias, base de datos, claves, tokens ni variables de entorno. No se necesita instalar nada.
+
+## Cómo publicarlo (GitHub Pages)
+1. En github.com: **New repository** → nombre `foodlocal-pmv` → *Public* → *Create repository*.
+2. *uploading an existing file*: arrastrar los archivos de esta carpeta (sin la carpeta superior) → *Commit changes*.
+3. *Settings* → *Pages* → *Source*: **Deploy from a branch** → rama `main`, carpeta `/ (root)` → *Save*.
+4. Esperar uno o dos minutos. La URL será `https://<usuario>.github.io/foodlocal-pmv/`.
+5. Abrirla desde otro celular y sin iniciar sesión, y repetir la ruta de demostración.
+
+## Cómo probarlo en la computadora
+- Abrir `index.html` con doble clic (funciona sin servidor).
+- Pruebas de la lógica: `node pruebas.js` (16 pruebas).
+
+## Privacidad y límites
+- La página no usa cookies, análisis ni formularios que envíen datos. El carrito vive solo en la memoria de la página.
+- No se pide nombre, teléfono ni dirección. Al abrir WhatsApp, el cliente comparte su número con el negocio, como en cualquier mensaje.
+- En la demostración **no se publica ningún número de teléfono**; en un negocio real, el número se escribe en `menu.js` solo con su autorización.
+- Los datos del negocio, platillos y precios de esta versión son de demostración y están marcados como tales.
+- Límites de v0.1: un solo negocio por página, solo recoger en el local, sin pagos, sin cuentas, sin panel de autoservicio, sin versión instalable (PWA).
+  Estos puntos quedan fuera a propósito: el ciclo de aprendizaje prueba primero si los negocios mantienen su oferta (H1).
+
+## Versiones
+| Versión | Fecha | Cambios |
+|---|---|---|
+| v0.1 | 2026-12-01 | Primera versión publicable: menú, carrito, validaciones, vista previa y envío por WhatsApp. |
