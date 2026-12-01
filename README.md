@@ -60,6 +60,15 @@ Nota: sin cebolla.
 4. Guardar con *Commit changes*. La página se actualiza en uno o dos minutos.
 5. Revisar los precios en la página publicada (segunda persona) antes de avisar al negocio.
 
+## Roles de acceso
+| Rol | Qué puede hacer en la v0.1 |
+|---|---|
+| Cliente | Acceso público, sin cuenta: ve el menú, arma el pedido y lo envía por WhatsApp. |
+| Negocio (dueño o encargado) | No entra al sitio: manda su oferta por WhatsApp y el equipo la publica. Puede pedir su baja y la exportación de su menú. |
+| Administrador (equipo FoodLocal) | Tiene permiso de escritura en el repositorio: da de alta negocios con su consentimiento, edita `menu.js`, revisa precios y retira ofertas. |
+
+La lectura del sitio es pública. Solo quien tenga permiso de escritura en el repositorio puede cambiar la oferta; no hay contraseñas ni claves en el código. El acceso propio de cada negocio para publicar (panel de autoservicio, con cuentas y permisos por negocio) queda para una versión posterior y solo se programa si H1 se cumple.
+
 ## Archivos
 | Archivo | Para qué sirve |
 |---|---|
