@@ -2,7 +2,9 @@
 
 Proyecto Integradora · UTHH · Bina 01, Grupo B · Versión v0.1 · 1 de diciembre de 2026
 
-**Enlace del PMV publicado:** `PENDIENTE: escribir aquí la URL de GitHub Pages cuando esté publicada`
+**Enlace del PMV publicado:** https://alangomez0605.github.io/foodlocal-pmv/
+
+**Repositorio:** https://github.com/AlanGomez0605/foodlocal-pmv
 
 ## Qué es
 Un catálogo web estático para un negocio de comida pequeño. Es el producto mínimo del experimento *concierge* del mes 2:
