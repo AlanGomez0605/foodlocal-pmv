@@ -49,11 +49,22 @@ Nota: sin cebolla.
 | Software (esta página) | Trabajo manual del equipo |
 |---|---|
 | Mostrar la oferta de `menu.js` | Recibir la oferta del negocio por WhatsApp |
-| Calcular el total y validar el pedido | Capturar precios y disponibilidad en `menu.js` (con revisión de una segunda persona) |
+| Calcular el total y validar el pedido | Capturar precios y disponibilidad en el formulario de `admin.html` (o en `menu.js`) y pegar el resultado en GitHub, con revisión de una segunda persona |
 | Armar el mensaje y abrir WhatsApp | Confirmar al negocio «Ya está publicado» |
 | Mostrar «sin confirmar» si la oferta no es de hoy | Registrar la jornada en la bitácora (hora, minutos, incidentes) |
+| `admin.html`: validar los datos y escribir el texto de `menu.js` (no publica ni guarda nada) | |
 
 ## Cómo actualizar la oferta del día (operación manual)
+### Con el generador `admin.html` (recomendado)
+1. Abrir `admin.html` (la misma dirección del sitio, terminada en `/admin.html`). El formulario arranca con la oferta publicada, la fecha y la hora de ahora.
+2. Cambiar lo necesario: marcar o desmarcar *Disponible hoy*, corregir precios, agregar o quitar platillos. Para un negocio real, desmarcar *Son datos de demostración*.
+3. Tocar **Generar menu.js**. Si hay errores (nombre vacío, precio inválido, horario al revés…), la página los lista y no genera nada; los avisos no bloquean.
+4. Tocar **Copiar texto**. En GitHub, abrir `menu.js`, tocar el lápiz (*Edit this file*), borrar todo, pegar y *Commit changes*.
+5. Esperar uno o dos minutos y revisar los precios en la página publicada (segunda persona) antes de avisar al negocio.
+
+`admin.html` **no publica nada, no guarda nada y no pide contraseñas**: solo valida y arma el texto. Lo que protege la publicación es que únicamente quien tenga permiso de escritura en el repositorio puede cambiar `menu.js`.
+
+### A mano (sin el generador)
 1. En GitHub, abrir el archivo `menu.js` y tocar el lápiz (*Edit this file*).
 2. Cambiar `fecha` (AAAA-MM-DD), `actualizado` (HH:MM), y los platillos: `nombre`, `precio` (número, sin `$`), `descripcion` y `disponible` (`true` o `false`).
 3. Para un negocio real, poner `demo: false`. La página mostrará «Oferta actualizada hoy a las HH:MM»; si `fecha` no es hoy, mostrará «Sin confirmar».
@@ -65,19 +76,23 @@ Nota: sin cebolla.
 |---|---|
 | Cliente | Acceso público, sin cuenta: ve el menú, arma el pedido y lo envía por WhatsApp. |
 | Negocio (dueño o encargado) | No entra al sitio: manda su oferta por WhatsApp y el equipo la publica. Puede pedir su baja y la exportación de su menú. |
-| Administrador (equipo FoodLocal) | Tiene permiso de escritura en el repositorio: da de alta negocios con su consentimiento, edita `menu.js`, revisa precios y retira ofertas. |
+| Administrador (equipo FoodLocal) | Tiene permiso de escritura en el repositorio: da de alta negocios con su consentimiento, genera el texto de `menu.js` con `admin.html` (o lo edita a mano), lo publica, revisa precios y retira ofertas. |
 
-La lectura del sitio es pública. Solo quien tenga permiso de escritura en el repositorio puede cambiar la oferta; no hay contraseñas ni claves en el código. El acceso propio de cada negocio para publicar (panel de autoservicio, con cuentas y permisos por negocio) queda para una versión posterior y solo se programa si H1 se cumple.
+La lectura del sitio es pública, incluida la página `admin.html`: cualquiera puede abrirla, pero solo arma texto y no cambia nada del sitio. Solo quien tenga permiso de escritura en el repositorio puede cambiar la oferta; no hay contraseñas ni claves en el código. El acceso propio de cada negocio para publicar (panel de autoservicio, con cuentas y permisos por negocio) queda para una versión posterior y solo se programa si H1 se cumple.
 
 ## Archivos
 | Archivo | Para qué sirve |
 |---|---|
 | `index.html` | Estructura de la página |
 | `styles.css` | Estilos (móvil primero) |
-| `menu.js` | **Oferta del día** (lo único que se edita a mano) |
+| `menu.js` | **Oferta del día** (lo único que cambia cada mañana; se genera con `admin.html` o se edita a mano) |
 | `logic.js` | Reglas del pedido: total, validaciones y mensaje (sin DOM) |
 | `app.js` | Interfaz: pinta el menú y el carrito y conecta los botones |
 | `pruebas.js` | Pruebas automáticas de `logic.js` (`node pruebas.js`) |
+| `admin.html`, `admin.css` | Generador de la oferta del día: herramienta del equipo, no la ve el cliente |
+| `admin-logic.js` | Reglas del generador: validar datos y escribir el texto de `menu.js` (sin DOM) |
+| `admin.js` | Interfaz del generador: formulario, errores, copiar y descargar |
+| `pruebas_admin.js` | Pruebas automáticas de `admin-logic.js` (`node pruebas_admin.js`) |
 
 No hay dependencias, base de datos, claves, tokens ni variables de entorno. No se necesita instalar nada.
 
@@ -90,10 +105,13 @@ No hay dependencias, base de datos, claves, tokens ni variables de entorno. No s
 
 ## Cómo probarlo en la computadora
 - Abrir `index.html` con doble clic (funciona sin servidor).
-- Pruebas de la lógica: `node pruebas.js` (16 pruebas).
+- Pruebas de la lógica del pedido: `node pruebas.js` (16 pruebas).
+- Pruebas del generador: `node pruebas_admin.js` (20 pruebas; una de ellas comprueba que el texto generado con la oferta publicada es idéntico, letra por letra, a `menu.js`).
+- Generador: abrir `admin.html` con doble clic.
 
 ## Privacidad y límites
 - La página no usa cookies, análisis ni formularios que envíen datos. El carrito vive solo en la memoria de la página.
+- `admin.html` tampoco guarda ni envía nada (sin almacenamiento local, cookies ni peticiones): lo escrito se pierde al cerrar la página. Lleva la etiqueta `noindex` para que los buscadores no la listen; eso no la oculta, solo es un aviso a los buscadores.
 - No se pide nombre, teléfono ni dirección. Al abrir WhatsApp, el cliente comparte su número con el negocio, como en cualquier mensaje.
 - En la demostración **no se publica ningún número de teléfono**; en un negocio real, el número se escribe en `menu.js` solo con su autorización.
 - Los datos del negocio, platillos y precios de esta versión son de demostración y están marcados como tales.
@@ -104,3 +122,4 @@ No hay dependencias, base de datos, claves, tokens ni variables de entorno. No s
 | Versión | Fecha | Cambios |
 |---|---|---|
 | v0.1 | 2026-12-01 | Primera versión publicable: menú, carrito, validaciones, vista previa y envío por WhatsApp. |
+| v0.1 (ajuste) | 2026-12-01 | Se agrega `admin.html`, el generador de `menu.js` para el equipo. No cambia lo que ve el cliente. |

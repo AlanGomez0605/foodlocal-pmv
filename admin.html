@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E293B">
+  <meta name="robots" content="noindex">
+  <title>FoodLocal · Generador de la oferta del día (equipo)</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="encabezado">
+    <p class="marca">Food<span>Local</span></p>
+    <p class="lema">Generador de la oferta del día · herramienta del equipo</p>
+  </header>
+
+  <main>
+    <noscript><p class="aviso aviso-error">Esta página necesita JavaScript para generar el archivo.</p></noscript>
+    <p id="error-carga" class="aviso aviso-error" role="alert" hidden>No se pudo cargar el generador. Recarga la página o intenta más tarde.</p>
+
+    <div id="contenido">
+      <p class="aviso aviso-demo">
+        <strong>Herramienta interna.</strong> Esta página no publica nada ni guarda lo que escribes (si la cierras, se pierde):
+        solo arma el texto del archivo <code>menu.js</code>. Para publicarlo hay que pegarlo en <code>menu.js</code> del repositorio,
+        y solo el equipo con permiso de escritura puede hacerlo. No pide ni guarda contraseñas.
+      </p>
+
+      <form id="form-admin" novalidate aria-labelledby="titulo-admin">
+        <h1 id="titulo-admin">Oferta del día</h1>
+
+        <fieldset class="tarjeta">
+          <legend>Negocio</legend>
+          <div class="campo">
+            <label for="f-nombre">Nombre del negocio</label>
+            <input id="f-nombre" type="text" maxlength="80" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="f-giro">Giro</label>
+            <input id="f-giro" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Comida casera tradicional">
+          </div>
+          <div class="campo">
+            <label for="f-direccion">Dirección</label>
+            <input id="f-direccion" type="text" maxlength="120" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="f-dias">Días de atención</label>
+            <input id="f-dias" type="text" maxlength="60" autocomplete="off" placeholder="Ej. Lunes a sábado">
+          </div>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="f-abre">Abre</label>
+              <input id="f-abre" type="time">
+            </div>
+            <div class="campo">
+              <label for="f-cierra">Cierra</label>
+              <input id="f-cierra" type="time">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="f-whatsapp">WhatsApp del negocio (opcional)</label>
+            <input id="f-whatsapp" type="tel" inputmode="tel" autocomplete="off" aria-describedby="ayuda-wa" placeholder="Ej. 771 123 4567">
+            <p id="ayuda-wa" class="ayuda">Publícalo solo si el negocio lo autorizó. Con 10 dígitos se agrega el 52 de México. Vacío: WhatsApp deja elegir el contacto.</p>
+          </div>
+          <div class="campo">
+            <label for="f-codigo">Código del negocio (opcional)</label>
+            <input id="f-codigo" type="text" maxlength="10" autocomplete="off" aria-describedby="ayuda-codigo" placeholder="Ej. N01">
+            <p id="ayuda-codigo" class="ayuda">El mismo que usas en la bitácora. No se muestra en la página.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="tarjeta">
+          <legend>Oferta de hoy</legend>
+          <div class="rejilla">
+            <div class="campo">
+              <label for="f-fecha">Fecha de la oferta</label>
+              <input id="f-fecha" type="date">
+            </div>
+            <div class="campo">
+              <label for="f-actualizado">Hora de actualización</label>
+              <input id="f-actualizado" type="time">
+            </div>
+          </div>
+          <button id="btn-ahora" type="button" class="boton boton-sec">Usar la fecha y hora de ahora</button>
+          <div class="campo">
+            <label class="etiqueta-check" for="f-demo"><input id="f-demo" type="checkbox"> Son datos de demostración</label>
+            <p class="ayuda">Desmárcalo para un negocio real; si lo dejas marcado, la página muestra el aviso de demostración.</p>
+          </div>
+        </fieldset>
+
+        <section class="tarjeta" aria-labelledby="titulo-platillos">
+          <h2 id="titulo-platillos">Platillos</h2>
+          <ol id="filas-platillos" class="filas"></ol>
+          <button id="btn-agregar" type="button" class="boton boton-sec">Agregar platillo</button>
+        </section>
+
+        <div id="errores-admin" class="aviso aviso-error" role="alert" tabindex="-1" hidden></div>
+        <div id="avisos-admin" class="aviso aviso-demo" role="status" hidden></div>
+        <button id="btn-generar" type="submit" class="boton boton-principal">Generar menu.js</button>
+      </form>
+
+      <section id="salida" class="tarjeta" aria-labelledby="titulo-salida" hidden>
+        <h2 id="titulo-salida">Texto de menu.js</h2>
+        <p id="resumen" class="ayuda" role="status"></p>
+        <label for="texto-menu">Contenido listo para pegar</label>
+        <textarea id="texto-menu" class="codigo" rows="16" readonly spellcheck="false"></textarea>
+        <div class="acciones">
+          <button id="btn-copiar-menu" type="button" class="boton boton-accion">Copiar texto</button>
+          <a id="btn-descargar" class="boton boton-sec" href="#" download="menu.js">Descargar menu.js</a>
+        </div>
+        <p id="estado-copia-admin" class="ayuda" role="status"></p>
+        <h3>Cómo publicarlo</h3>
+        <ol class="pasos">
+          <li>En GitHub, abre el archivo <code>menu.js</code> del repositorio y toca el lápiz (<em>Edit this file</em>).</li>
+          <li>Borra todo el contenido, pega el texto copiado y toca <em>Commit changes</em>.</li>
+          <li>Espera uno o dos minutos, abre la página publicada y revisa precios y disponibilidad con una segunda persona.</li>
+          <li>Avisa al negocio «Ya está publicado» y registra la jornada en la bitácora.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Proyecto Integradora · UTHH · Bina 01, Grupo B · Herramienta del equipo: no es parte de lo que ve el cliente.</p>
+    <p><a href="index.html">Ir a la página del cliente</a></p>
+  </footer>
+
+  <script src="menu.js"></script>
+  <script src="logic.js"></script>
+  <script src="admin-logic.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
